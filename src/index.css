@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --base: 248 248 244;      /* cream white #F8F8F4 */
+  --surface: 255 255 255;
+  --ink: 37 35 45;          /* primary text #25232D */
+  --onink: 248 248 244;
+  --muted: 107 104 120;     /* secondary text, slightly deepened from #777482 for AA contrast */
+  --lavender: 237 231 255;  /* #EDE7FF */
+  --blush: 250 221 227;     /* #FADDE3 */
+  --mint: 221 244 241;      /* #DDF4F1 */
+  --sky: 228 238 255;       /* #E4EEFF */
+  --accent: 124 108 200;
+  --glow: 0.95;
+  color-scheme: light;
+}
+.dark {
+  --base: 24 23 30;
+  --surface: 38 36 48;
+  --ink: 240 237 248;
+  --onink: 24 23 30;
+  --muted: 168 164 184;
+  --lavender: 66 58 98;
+  --blush: 84 56 68;
+  --mint: 44 72 72;
+  --sky: 48 62 94;
+  --accent: 196 181 253;
+  --glow: 0.42;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  font-family: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+  background-color: rgb(var(--base));
+  color: rgb(var(--ink));
+  -webkit-font-smoothing: antialiased;
+}
+/* Soft four-corner pastel wash, as in the Melati reference */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgb(var(--lavender) / var(--glow)), transparent 72%),
+    radial-gradient(55% 50% at 100% 4%, rgb(var(--blush) / var(--glow)), transparent 72%),
+    radial-gradient(60% 55% at 0% 100%, rgb(var(--mint) / var(--glow)), transparent 72%),
+    radial-gradient(55% 55% at 100% 100%, rgb(var(--sky) / var(--glow)), transparent 72%);
+}
+
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+::selection { background: rgb(var(--lavender)); color: rgb(var(--ink)); }
+section[id] { scroll-margin-top: 5.5rem; }
+
+/* brief colour cross-fade when the theme is toggled */
+html.theme-fade, html.theme-fade * , html.theme-fade *::before, html.theme-fade *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease !important;
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .section-pad { @apply py-20 sm:py-24 lg:py-28; }
+  .btn {
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-2.5
+      text-[0.95rem] font-medium transition duration-300 ease-out;
+  }
+  .btn-dark { @apply bg-ink text-onink hover:-translate-y-0.5 hover:shadow-lift; }
+  .btn-outline { @apply border border-ink/70 text-ink hover:bg-ink hover:text-onink; }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-ink/10 bg-surface/70 px-3 py-1
+      text-xs font-medium text-ink;
+  }
+  .glass { @apply border border-white/70 bg-surface/55 backdrop-blur-md dark:border-white/10; }
+  .heading { @apply font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl; }
+}
