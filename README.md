@@ -2,7 +2,7 @@
 
 Hi, I'm Harshitha, a Computer Science Engineering student and Full Stack Developer & AI/ML enthusiast. This is my personal portfolio website, where I showcase my projects, skills and education.
 
-**Live site:** _coming soon_
+**Live site:** https://harshitha-portfolio-rouge.vercel.app/
 
 ## Built with
 
